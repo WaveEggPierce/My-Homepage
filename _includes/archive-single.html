@@ -22,7 +22,8 @@
           {% else %}
             "{{ teaser | prepend: "/images/" | prepend: base_path }}"
           {% endif %}
-          alt="">
+          alt=""
+        >
       </div>
     {% endif %}
 
@@ -49,7 +50,7 @@
     {% if post.excerpt and site.read_more != 'enabled' %}
     <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
     {% elsif post.excerpt and site.read_more == 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
+    <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p>
     {% endif %}
     
     {% if post.citation %}
@@ -74,6 +75,10 @@
           <a href="{{ post.codeurl }}">GitHub</a>
         {% endif %}
       </p>
+    {% endif %}
+
+    {% if post.collection == 'publications' and post.code_status %}
+      <p class="code-status"><strong>Code status:</strong> {{ post.code_status }}</p>
     {% endif %}
 
   </article>
